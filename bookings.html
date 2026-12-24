@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}My Bookings | EventEase{% endblock %}{% block content %}
+<p class="eyebrow">YOUR EXPERIENCES</p><h1 class="page-title">My bookings</h1>{% if bookings %}<div class="table-wrap"><table><tr><th>Event</th><th>Date</th><th>Tickets</th><th>Total</th><th>Ticket</th></tr>{% for b in bookings %}<tr><td><strong>{{b.title}}</strong><br><small class="muted">{{b.venue}}</small></td><td>{{b.event_date}}</td><td>{{b.quantity}}</td><td>₹{{"%.0f"|format(b.total)}}</td><td><a href="/ticket/{{b.booking_code}}">Open ticket ↗</a></td></tr>{% endfor %}</table></div>{% else %}<div class="empty"><h2>No bookings yet</h2><p class="muted">Your next great experience is waiting.</p><a class="btn" href="/">Explore events</a></div>{% endif %}
+{% endblock %}
